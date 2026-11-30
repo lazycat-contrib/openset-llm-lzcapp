@@ -1,0 +1,12 @@
+package: community.lazycat.app.openset-llm
+version: 0.3.4
+name: OpenSet LLM
+description: "Fast local LLM inference on plain CPUs: no GPU, 8 GB RAM, OpenAI-compatible server"
+min_os_version: 1.5.0
+homepage: https://github.com/opensetlabs/openset-llm
+author: opensetlabs
+license: MIT
+locales:
+  zh:
+    name: OpenSet LLM
+    description: "普通 CPU 上的快速本地大模型推理：无需显卡、8GB 内存即可运行，提供 OpenAI 兼容接口"
