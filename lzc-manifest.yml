@@ -4,11 +4,11 @@ application:
   upstreams:
     - location: /
       backend: http://openset-llm:8080/
-
 services:
   openset-llm:
     # ghcr.io/opensetlabs/openset-llm:v0.3.4（x86_64 单架构镜像）
-    image: ghcr.1ms.run/opensetlabs/openset-llm:v0.3.4@sha256:d390689a58ce39c24a600fe758e3733bcd9af522b9d383b666b8165007e19f23
+    # upstream: ghcr.io/opensetlabs/openset-llm:v0.3.6
+    image: ghcr.1ms.run/opensetlabs/openset-llm:v0.3.6
     environment:
       - TZ=Asia/Shanghai
     # 上游 ENTRYPOINT: /opt/openset-llm/app/entrypoint.sh（下载模型到 /data/models 后 serve 0.0.0.0:8080）
@@ -21,7 +21,6 @@ services:
       retries: 5
       # 首次启动需下载 ~7.3GB 模型，后续 ~40s 启动
       start_period: 30m
-
 locales:
   zh:
     usage: |
@@ -43,19 +42,19 @@ locales:
       - 内置 PrismML 三值 Bonsai-2-27B（5.95GB），默认 4k 上下文；模型固定，暂不支持换其他模型
 en:
   usage: |
-      OpenSet LLM runs a local LLM on plain CPUs (no GPU, 8 GB RAM) with an OpenAI-compatible API and a built-in chat page.
+    OpenSet LLM runs a local LLM on plain CPUs (no GPU, 8 GB RAM) with an OpenAI-compatible API and a built-in chat page.
 
-      **First start**
-      1. The first start downloads the model (~7.3 GB) from Hugging Face; this takes a while depending on your connection. Later starts take ~40 s
-      2. The model lives in the app data directory; back it up before uninstalling
+    **First start**
+    1. The first start downloads the model (~7.3 GB) from Hugging Face; this takes a while depending on your connection. Later starts take ~40 s
+    2. The model lives in the app data directory; back it up before uninstalling
 
-      **Use**
-      - Open the app for the chat page and start talking
-      - Other apps can call the OpenAI-compatible API at `http://openset-llm:8080/v1/chat/completions` (app-to-app); no API key required
+    **Use**
+    - Open the app for the chat page and start talking
+    - Other apps can call the OpenAI-compatible API at `http://openset-llm:8080/v1/chat/completions` (app-to-app); no API key required
 
-      **Hardware requirements**
-      - x86 CPU required (AVX-512 fastest; AVX2 works too). This app cannot run on ARM boxes
-      - At least 8 GB RAM; model loading and CPU-bound inference are heavy — avoid running alongside other heavy apps
+    **Hardware requirements**
+    - x86 CPU required (AVX-512 fastest; AVX2 works too). This app cannot run on ARM boxes
+    - At least 8 GB RAM; model loading and CPU-bound inference are heavy — avoid running alongside other heavy apps
 
-      **Current model**
-      - Ships PrismML ternary Bonsai-2-27B (5.95 GB), 4k context by default; the model is fixed, swapping is not supported yet
+    **Current model**
+    - Ships PrismML ternary Bonsai-2-27B (5.95 GB), 4k context by default; the model is fixed, swapping is not supported yet
