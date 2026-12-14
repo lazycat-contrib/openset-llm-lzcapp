@@ -7,8 +7,8 @@ application:
 services:
   openset-llm:
     # ghcr.io/opensetlabs/openset-llm:v0.3.4（x86_64 单架构镜像）
-    # upstream: ghcr.io/opensetlabs/openset-llm:v0.3.6
-    image: ghcr.1ms.run/opensetlabs/openset-llm:v0.3.6
+    # upstream: ghcr.io/opensetlabs/openset-llm:v0.3.8
+    image: ghcr.1ms.run/opensetlabs/openset-llm:v0.3.8
     environment:
       - TZ=Asia/Shanghai
     # 上游 ENTRYPOINT: /opt/openset-llm/app/entrypoint.sh（下载模型到 /data/models 后 serve 0.0.0.0:8080）
